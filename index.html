@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adventskalender 2026</title>
+
+  <!-- Jugendstil-inspirierte Schriften -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0b1915;
+      --bg-mid: #122822;
+      --card-locked: #10241e;
+      --card-open: #19362d;
+      --gold: #d4af37;
+      --gold-light: #f3dc91;
+      --gold-muted: #8c7335;
+      --cream: #f5efe0;
+      --text-soft: #dfd5be;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(20, 52, 42, 0.65), transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0 40 Q20 20 40 40 T80 40 M40 0 Q60 20 40 40 T40 80'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.2rem 1rem 4rem;
+      overflow-x: hidden;
+    }
+
+    /* Äußerer Secessions-Rahmen */
+    .page-frame {
+      width: 100%;
+      max-width: 1040px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      outline: 1px solid rgba(212, 175, 55, 0.18);
+      outline-offset: 6px;
+      padding: 2.5rem 1.8rem 3rem;
+      background: linear-gradient(180deg, rgba(16, 36, 30, 0.85), rgba(11, 25, 21, 0.92));
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Header mit Jugendstil-Ornament */
+    header {
+      text-align: center;
+      margin-bottom: 2.8rem;
+      position: relative;
+    }
+
+    .ornament-top {
+      width: 180px;
+      height: 28px;
+      margin: 0 auto 0.8rem;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.7rem, 4.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-style: italic;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 1.4rem;
+    }
+
+    .divider span {
+      height: 1px;
+      width: 90px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+      background: var(--bg-deep);
+    }
+
+    /* Vorschau-Banner (nur sichtbar bei ?vorschau=1) */
+    .preview-badge {
+      display: none;
+      margin: 0 auto 1.5rem;
+      padding: 0.45rem 1rem;
+      border: 1px dashed var(--gold);
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 440px;
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* 24-Türchen-Raster */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .calendar-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-frame {
+        padding: 1.8rem 0.9rem 2.2rem;
+      }
+      .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+      }
+    }
+
+    /* Einzelnes Bogen-Türchen */
+    .door {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 50% 50% 6px 6px / 28% 28% 6px 6px;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      background: linear-gradient(165deg, #16322a 0%, var(--card-locked) 100%);
+      color: var(--gold);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Feiner Innenrahmen im Jugendstil */
+    .door::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50% 50% 3px 3px / 26% 26% 3px 3px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      pointer-events: none;
+    }
+
+    /* Kleiner Diamant im Bogen-Scheitel */
+    .door::after {
+      content: "✦";
+      position: absolute;
+      top: 12%;
+      font-size: 0.65rem;
+      color: rgba(212, 175, 55, 0.45);
+      pointer-events: none;
+    }
+
+    .door-number {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .door-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(243, 220, 145, 0.55);
+      margin-top: 0.3rem;
+      z-index: 1;
+    }
+
+    /* Gesperrtes Türchen */
+    .door.locked {
+      opacity: 0.62;
+      cursor: not-allowed;
+      border-color: rgba(212, 175, 55, 0.2);
+    }
+
+    .door.locked .door-number {
+      color: var(--gold-muted);
+    }
+
+    /* Freigeschaltet */
+    .door.unlocked:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-light);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.22);
+    }
+
+    .door.unlocked:hover .door-number {
+      transform: scale(1.08);
+    }
+
+    /* Heutiges Türchen: dezenter goldener Schimmer */
+    .door.today {
+      border-color: var(--gold-light);
+      background: linear-gradient(165deg, #21493d 0%, #132c24 100%);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.32);
+    }
+
+    .door.today::after {
+      color: var(--gold-light);
+    }
+
+    /* Bereits geöffnetes Türchen */
+    .door.opened {
+      background: linear-gradient(165deg, rgba(212, 175, 55, 0.22), rgba(25, 54, 45, 0.92));
+      border-color: var(--gold);
+    }
+
+    .door.opened .door-label {
+      color: var(--gold-light);
+    }
+
+    /* Besonderer Akzent für den 24. Dezember */
+    .door.christmas {
+      border-width: 2px;
+      border-color: rgba(243, 220, 145, 0.65);
+    }
+
+    /* Wackel-Animation bei gesperrtem Klick */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .door.shake {
+      animation: shake 0.32s ease;
+    }
+
+    /* Hinweis-Toast am unteren Bildschirmrand */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10241e;
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      padding: 0.75rem 1.4rem;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 90;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Pop-up Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 13, 10, 0.84);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #142c25 0%, #0c1b17 100%);
+      border: 1.5px solid var(--gold);
+      outline: 1px solid rgba(212, 175, 55, 0.3);
+      outline-offset: -8px;
+      padding: 2.2rem 1.8rem 2rem;
+      position: relative;
+      text-align: center;
+      transform: scale(0.94);
+      transition: transform 0.3s ease;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      width: 34px;
+      height: 34px;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    .modal-date {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold-light);
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-image-wrap {
+      margin-bottom: 1.4rem;
+      padding: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+    }
+
+    .modal-image-wrap.has-image {
+      display: block;
+    }
+
+    .modal-image-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 52vh;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .modal-text {
+      font-size: clamp(1.1rem, 2.5vw, 1.28rem);
+      line-height: 1.65;
+      color: var(--cream);
+      white-space: pre-line;
+      padding: 0 0.4rem;
+    }
+
+    footer {
+      margin-top: 2.2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(223, 213, 190, 0.5);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-frame">
+    <header>
+      <!-- Jugendstil-Ornament -->
+      <svg class="ornament-top" viewBox="0 0 200 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 24 C40 24, 55 6, 100 6 C145 6, 160 24, 190 24" stroke="#d4af37" stroke-width="1.2"/>
+        <path d="M35 28 C60 16, 78 14, 100 14 C122 14, 140 16, 165 28" stroke="#d4af37" stroke-opacity="0.6" stroke-width="1"/>
+        <polygon points="100,2 105,9 100,16 95,9" fill="#d4af37"/>
+        <circle cx="62" cy="14" r="2" fill="#f3dc91"/>
+        <circle cx="138" cy="14" r="2" fill="#f3dc91"/>
+      </svg>
+
+      <h1 id="cal-title">Advent</h1>
+      <p class="subtitle" id="cal-subtitle">24 kleine Momente für dich</p>
+
+      <div class="divider" aria-hidden="true">
+        <span></span>
+        <div class="divider-diamond"></div>
+        <span></span>
+      </div>
+    </header>
+
+    <div class="preview-badge" id="preview-badge">
+      Vorschau-Modus aktiv – alle 24 Türchen sind zum Testen entsperrt.
+    </div>
+
+    <section class="calendar-grid" id="calendar-grid" aria-label="Adventskalender"></section>
+
+    <footer>✦ Dezember 2026 ✦</footer>
+  </main>
+
+  <!-- Pop-up für Foto & Text -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Schließen">&times;</button>
+      <div class="modal-date" id="modal-date"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-image-wrap" id="modal-image-wrap">
+        <img id="modal-image" src="" alt="Adventskalender Foto" />
+      </div>
+      <p class="modal-text" id="modal-text"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // === HIER DEINE INHALTE EINTRAGEN ========================================
+    // =========================================================================
+
+    const KALENDER_TITEL = "Für Dich";
+    const KALENDER_UNTERTITEL = "24 Tage, 24 Erinnerungen & Gedanken";
+
+    // Sollen die Türchen gemischt sein? (true = gemischt, false = 1 bis 24 der Reihe nach)
+    const TUERCHEN_MISCHEN = false;
+
+    // Jahr festlegen (ab 1.1.2027 bleiben so alle Türchen als Erinnerung offen)
+    const JAHR = 2026;
+
+    // Trage pro Tag Bildpfad, Titel und Text ein.
+    // Bilder kommen in einen Ordner "fotos", z.B. "fotos/tag1.jpg"
+    // Wenn ein Tag kein Foto hat, lass bild einfach leer: ""
+    // Für Absätze im Text einfach \n\n schreiben.
+    const TUERCHEN = {
+      1:  { bild: "fotos/tag1.jpg",  titel: "Der erste Dezember", text: "Hier kommt dein Text für den 1. Dezember hin.\n\nDu kannst auch mehrere Absätze machen." },
+      2:  { bild: "fotos/tag2.jpg",  titel: "Tag Zwei",           text: "Text für den 2. Dezember..." },
+      3:  { bild: "",                titel: "Tag Drei",           text: "Ein Tag funktioniert auch komplett ohne Foto – der Rahmen blendet sich dann automatisch aus." },
+      4:  { bild: "fotos/tag4.jpg",  titel: "Tag Vier",           text: "Text für den 4. Dezember..." },
+      5:  { bild: "fotos/tag5.jpg",  titel: "Tag Fünf",           text: "Text für den 5. Dezember..." },
+      6:  { bild: "fotos/tag6.jpg",  titel: "Nikolaus",           text: "Text für den 6. Dezember..." },
+      7:  { bild: "fotos/tag7.jpg",  titel: "Tag Sieben",         text: "Text für den 7. Dezember..." },
+      8:  { bild: "fotos/tag8.jpg",  titel: "Tag Acht",           text: "Text für den 8. Dezember..." },
+      9:  { bild: "fotos/tag9.jpg",  titel: "Tag Neun",           text: "Text für den 9. Dezember..." },
+      10: { bild: "fotos/tag10.jpg", titel: "Tag Zehn",           text: "Text für den 10. Dezember..." },
+      11: { bild: "fotos/tag11.jpg", titel: "Tag Elf",            text: "Text für den 11. Dezember..." },
+      12: { bild: "fotos/tag12.jpg", titel: "Halbzeit",           text: "Text für den 12. Dezember..." },
+      13: { bild: "fotos/tag13.jpg", titel: "Tag Dreizehn",       text: "Text für den 13. Dezember..." },
+      14: { bild: "fotos/tag14.jpg", titel: "Tag Vierzehn",       text: "Text für den 14. Dezember..." },
+      15: { bild: "fotos/tag15.jpg", titel: "Tag Fünfzehn",       text: "Text für den 15. Dezember..." },
+      16: { bild: "fotos/tag16.jpg", titel: "Tag Sechzehn",       text: "Text für den 16. Dezember..." },
+      17: { bild: "fotos/tag17.jpg", titel: "Tag Siebzehn",       text: "Text für den 17. Dezember..." },
+      18: { bild: "fotos/tag18.jpg", titel: "Tag Achtzehn",       text: "Text für den 18. Dezember..." },
+      19: { bild: "fotos/tag19.jpg", titel: "Tag Neunzehn",       text: "Text für den 19. Dezember..." },
+      20: { bild: "fotos/tag20.jpg", titel: "Tag Zwanzig",        text: "Text für den 20. Dezember..." },
+      21: { bild: "fotos/tag21.jpg", titel: "Tag Einundzwanzig",  text: "Text für den 21. Dezember..." },
+      22: { bild: "fotos/tag22.jpg", titel: "Tag Zweiundzwanzig", text: "Text für den 22. Dezember..." },
+      23: { bild: "fotos/tag23.jpg", titel: "Morgen ist es soweit", text: "Text für den 23. Dezember..." },
+      24: { bild: "fotos/tag24.jpg", titel: "Frohe Weihnachten",  text: "Text für den 24. Dezember..." }
+    };
+
+    // =========================================================================
+    // === AB HIER NICHTS MEHR ÄNDERN ==========================================
+    // =========================================================================
+
+    document.getElementById("cal-title").textContent = KALENDER_TITEL;
+    document.getElementById("cal-subtitle").textContent = KALENDER_UNTERTITEL;
+
+    const params = new URLSearchParams(window.location.search);
+    const istVorschau = params.get("vorschau") === "1";
+    if (istVorschau) {
+      document.getElementById("preview-badge").style.display = "block";
+    }
+
+    const STORAGE_KEY = `advent_opened_${JAHR}`;
+    let geoeffneteTage = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    // Feste, optisch ausgewogene Reihenfolge falls TUERCHEN_MISCHEN = true
+    const REIHENFOLGE = TUERCHEN_MISCHEN
+      ? [14, 3, 21, 7, 18, 1, 9, 23, 5, 16, 11, 2, 20, 8, 13, 24, 4, 17, 10, 6, 22, 15, 12, 19]
+      : Array.from({ length: 24 }, (_, i) => i + 1);
+
+    function istFreigeschaltet(tag) {
+      if (istVorschau) return true;
+      const jetzt = new Date();
+      const freigabe = new Date(JAHR, 11, tag, 0, 0, 0); // 11 = Dezember
+      return jetzt >= freigabe;
+    }
+
+    function istHeute(tag) {
+      const jetzt = new Date();
+      return jetzt.getFullYear() === JAHR && jetzt.getMonth() === 11 && jetzt.getDate() === tag;
+    }
+
+    let toastTimer;
+    function zeigeToast(nachricht) {
+      const toast = document.getElementById("toast");
+      toast.textContent = nachricht;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+    }
+
+    const modal = document.getElementById("modal");
+    const modalDate = document.getElementById("modal-date");
+    const modalTitle = document.getElementById("modal-title");
+    const modalText = document.getElementById("modal-text");
+    const modalImgWrap = document.getElementById("modal-image-wrap");
+    const modalImg = document.getElementById("modal-image");
+
+    function oeffneModal(tag) {
+      const eintrag = TUERCHEN[tag] || { bild: "", titel: `${tag}. Dezember`, text: "" };
+      modalDate.textContent = `${tag}. Dezember ${JAHR}`;
+      modalTitle.textContent = eintrag.titel || `${tag}. Dezember`;
+      modalText.textContent = eintrag.text || "";
+
+      if (eintrag.bild && eintrag.bild.trim() !== "") {
+        modalImg.src = eintrag.bild;
+        modalImg.alt = eintrag.titel || `Foto vom ${tag}. Dezember`;
+        modalImgWrap.classList.add("has-image");
+        modalImg.onerror = () => modalImgWrap.classList.remove("has-image");
+      } else {
+        modalImg.src = "";
+        modalImgWrap.classList.remove("has-image");
+      }
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function schliesseModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modal-close").addEventListener("click", schliesseModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) schliesseModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") schliesseModal();
+    });
+
+    const grid = document.getElementById("calendar-grid");
+
+    REIHENFOLGE.forEach((tag) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "door";
+      if (tag === 24) btn.classList.add("christmas");
+
+      const frei = istFreigeschaltet(tag);
+      const geoeffnet = geoeffneteTage.includes(tag);
+
+      btn.classList.add(frei ? "unlocked" : "locked");
+      if (istHeute(tag)) btn.classList.add("today");
+      if (frei && geoeffnet) btn.classList.add("opened");
+
+      const statusText = !frei ? "Verschlossen" : (geoeffnet ? "Geöffnet" : "Öffnen");
+
+      btn.innerHTML = `
+        <span class="door-number">${tag}</span>
+        <span class="door-label">${statusText}</span>
+      `;
+
+      btn.addEventListener("click", () => {
+        if (!frei) {
+          btn.classList.remove("shake");
+          void btn.offsetWidth;
+          btn.classList.add("shake");
+          zeigeToast(`Noch ein wenig Geduld – Türchen ${tag} öffnet sich am ${tag}. Dezember.`);
+          return;
+        }
+
+        if (!geoeffneteTage.includes(tag)) {
+          geoeffneteTage.push(tag);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(geoeffneteTage));
+          btn.classList.add("opened");
+          btn.querySelector(".door-label").textContent = "Geöffnet";
+        }
+
+        oeffneModal(tag);
+      });
+
+      grid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
