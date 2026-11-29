@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adventskalender 2026</title>
+  <title>Calendario dell'Avvento 2026</title>
 
   <!-- Jugendstil-inspirierte Schriften -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -58,7 +58,6 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
     }
 
-    /* Header mit Jugendstil-Ornament */
     header {
       text-align: center;
       margin-bottom: 2.8rem;
@@ -112,7 +111,6 @@
       background: var(--bg-deep);
     }
 
-    /* Vorschau-Banner (nur sichtbar bei ?vorschau=1) */
     .preview-badge {
       display: none;
       margin: 0 auto 1.5rem;
@@ -121,11 +119,10 @@
       color: var(--gold-light);
       font-size: 0.95rem;
       text-align: center;
-      max-width: 440px;
+      max-width: 460px;
       background: rgba(212, 175, 55, 0.08);
     }
 
-    /* 24-Türchen-Raster */
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -149,7 +146,7 @@
       }
     }
 
-    /* Einzelnes Bogen-Türchen */
+    /* Bogen-Türchen */
     .door {
       position: relative;
       aspect-ratio: 3 / 4;
@@ -168,7 +165,6 @@
       user-select: none;
     }
 
-    /* Feiner Innenrahmen im Jugendstil */
     .door::before {
       content: "";
       position: absolute;
@@ -178,7 +174,6 @@
       pointer-events: none;
     }
 
-    /* Kleiner Diamant im Bogen-Scheitel */
     .door::after {
       content: "✦";
       position: absolute;
@@ -205,7 +200,6 @@
       z-index: 1;
     }
 
-    /* Gesperrtes Türchen */
     .door.locked {
       opacity: 0.62;
       cursor: not-allowed;
@@ -216,7 +210,6 @@
       color: var(--gold-muted);
     }
 
-    /* Freigeschaltet */
     .door.unlocked:hover {
       transform: translateY(-4px);
       border-color: var(--gold-light);
@@ -227,7 +220,6 @@
       transform: scale(1.08);
     }
 
-    /* Heutiges Türchen: dezenter goldener Schimmer */
     .door.today {
       border-color: var(--gold-light);
       background: linear-gradient(165deg, #21493d 0%, #132c24 100%);
@@ -238,7 +230,6 @@
       color: var(--gold-light);
     }
 
-    /* Bereits geöffnetes Türchen */
     .door.opened {
       background: linear-gradient(165deg, rgba(212, 175, 55, 0.22), rgba(25, 54, 45, 0.92));
       border-color: var(--gold);
@@ -248,13 +239,11 @@
       color: var(--gold-light);
     }
 
-    /* Besonderer Akzent für den 24. Dezember */
     .door.christmas {
       border-width: 2px;
       border-color: rgba(243, 220, 145, 0.65);
     }
 
-    /* Wackel-Animation bei gesperrtem Klick */
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-5px); }
@@ -265,7 +254,7 @@
       animation: shake 0.32s ease;
     }
 
-    /* Hinweis-Toast am unteren Bildschirmrand */
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -320,7 +309,7 @@
       border: 1.5px solid var(--gold);
       outline: 1px solid rgba(212, 175, 55, 0.3);
       outline-offset: -8px;
-      padding: 2.2rem 1.8rem 2rem;
+      padding: 2.3rem 1.8rem 2.1rem;
       position: relative;
       text-align: center;
       transform: scale(0.94);
@@ -358,17 +347,25 @@
     .modal-date {
       font-family: 'Cinzel Decorative', serif;
       color: var(--gold);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.9rem;
     }
 
-    .modal-title {
-      font-family: 'Cinzel Decorative', serif;
+    /* Gestylte Frage im Pop-up */
+    .modal-question {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
       color: var(--gold-light);
-      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
-      margin-bottom: 1.25rem;
+      font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+      line-height: 1.35;
+      padding: 0.9rem 0.6rem;
+      margin-bottom: 1.35rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.04);
     }
 
     .modal-image-wrap {
@@ -386,13 +383,13 @@
     .modal-image-wrap img {
       display: block;
       width: 100%;
-      max-height: 52vh;
+      max-height: 50vh;
       object-fit: contain;
       margin: 0 auto;
     }
 
     .modal-text {
-      font-size: clamp(1.1rem, 2.5vw, 1.28rem);
+      font-size: clamp(1.12rem, 2.5vw, 1.3rem);
       line-height: 1.65;
       color: var(--cream);
       white-space: pre-line;
@@ -412,7 +409,6 @@
 
   <main class="page-frame">
     <header>
-      <!-- Jugendstil-Ornament -->
       <svg class="ornament-top" viewBox="0 0 200 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M10 24 C40 24, 55 6, 100 6 C145 6, 160 24, 190 24" stroke="#d4af37" stroke-width="1.2"/>
         <path d="M35 28 C60 16, 78 14, 100 14 C122 14, 140 16, 165 28" stroke="#d4af37" stroke-opacity="0.6" stroke-width="1"/>
@@ -421,8 +417,8 @@
         <circle cx="138" cy="14" r="2" fill="#f3dc91"/>
       </svg>
 
-      <h1 id="cal-title">Advent</h1>
-      <p class="subtitle" id="cal-subtitle">24 kleine Momente für dich</p>
+      <h1 id="cal-title">Per Te</h1>
+      <p class="subtitle" id="cal-subtitle">24 domande, 24 risposte su di noi</p>
 
       <div class="divider" aria-hidden="true">
         <span></span>
@@ -432,22 +428,22 @@
     </header>
 
     <div class="preview-badge" id="preview-badge">
-      Vorschau-Modus aktiv – alle 24 Türchen sind zum Testen entsperrt.
+      Modalità anteprima attiva – tutte le 24 caselle sono sbloccate per il test.
     </div>
 
-    <section class="calendar-grid" id="calendar-grid" aria-label="Adventskalender"></section>
+    <section class="calendar-grid" id="calendar-grid" aria-label="Calendario dell'Avvento"></section>
 
-    <footer>✦ Dezember 2026 ✦</footer>
+    <footer>✦ Dicembre 2026 ✦</footer>
   </main>
 
-  <!-- Pop-up für Foto & Text -->
-  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- Pop-up für Frage, Foto & Antwort -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-question">
     <div class="modal-card">
-      <button class="modal-close" id="modal-close" aria-label="Schließen">&times;</button>
+      <button class="modal-close" id="modal-close" aria-label="Chiudi">&times;</button>
       <div class="modal-date" id="modal-date"></div>
-      <h2 class="modal-title" id="modal-title"></h2>
+      <h2 class="modal-question" id="modal-question"></h2>
       <div class="modal-image-wrap" id="modal-image-wrap">
-        <img id="modal-image" src="" alt="Adventskalender Foto" />
+        <img id="modal-image" src="" alt="Foto del calendario dell'Avvento" />
       </div>
       <p class="modal-text" id="modal-text"></p>
     </div>
@@ -457,86 +453,84 @@
 
   <script>
     // =========================================================================
-    // === HIER DEINE INHALTE EINTRAGEN ========================================
+    // === HIER DEINE FRAGEN, ANTWORTEN & FOTOS EINTRAGEN ======================
     // =========================================================================
 
-    const KALENDER_TITEL = "Für Dich";
-    const KALENDER_UNTERTITEL = "24 Tage, 24 Erinnerungen & Gedanken";
+    const TITOLO = "Per Te";
+    const SOTTOTITOLO = "24 domande, 24 risposte su di noi";
 
-    // Sollen die Türchen gemischt sein? (true = gemischt, false = 1 bis 24 der Reihe nach)
-    const TUERCHEN_MISCHEN = false;
+    // Türchen mischen? (true = gemischt, false = 1 bis 24 der Reihe nach)
+    const MESCOLA_CASELLE = false;
 
-    // Jahr festlegen (ab 1.1.2027 bleiben so alle Türchen als Erinnerung offen)
-    const JAHR = 2026;
+    const ANNO = 2026;
 
-    // Trage pro Tag Bildpfad, Titel und Text ein.
-    // Bilder kommen in einen Ordner "fotos", z.B. "fotos/tag1.jpg"
-    // Wenn ein Tag kein Foto hat, lass bild einfach leer: ""
-    // Für Absätze im Text einfach \n\n schreiben.
-    const TUERCHEN = {
-      1:  { bild: "fotos/tag1.jpg",  titel: "Der erste Dezember", text: "Hier kommt dein Text für den 1. Dezember hin.\n\nDu kannst auch mehrere Absätze machen." },
-      2:  { bild: "fotos/tag2.jpg",  titel: "Tag Zwei",           text: "Text für den 2. Dezember..." },
-      3:  { bild: "",                titel: "Tag Drei",           text: "Ein Tag funktioniert auch komplett ohne Foto – der Rahmen blendet sich dann automatisch aus." },
-      4:  { bild: "fotos/tag4.jpg",  titel: "Tag Vier",           text: "Text für den 4. Dezember..." },
-      5:  { bild: "fotos/tag5.jpg",  titel: "Tag Fünf",           text: "Text für den 5. Dezember..." },
-      6:  { bild: "fotos/tag6.jpg",  titel: "Nikolaus",           text: "Text für den 6. Dezember..." },
-      7:  { bild: "fotos/tag7.jpg",  titel: "Tag Sieben",         text: "Text für den 7. Dezember..." },
-      8:  { bild: "fotos/tag8.jpg",  titel: "Tag Acht",           text: "Text für den 8. Dezember..." },
-      9:  { bild: "fotos/tag9.jpg",  titel: "Tag Neun",           text: "Text für den 9. Dezember..." },
-      10: { bild: "fotos/tag10.jpg", titel: "Tag Zehn",           text: "Text für den 10. Dezember..." },
-      11: { bild: "fotos/tag11.jpg", titel: "Tag Elf",            text: "Text für den 11. Dezember..." },
-      12: { bild: "fotos/tag12.jpg", titel: "Halbzeit",           text: "Text für den 12. Dezember..." },
-      13: { bild: "fotos/tag13.jpg", titel: "Tag Dreizehn",       text: "Text für den 13. Dezember..." },
-      14: { bild: "fotos/tag14.jpg", titel: "Tag Vierzehn",       text: "Text für den 14. Dezember..." },
-      15: { bild: "fotos/tag15.jpg", titel: "Tag Fünfzehn",       text: "Text für den 15. Dezember..." },
-      16: { bild: "fotos/tag16.jpg", titel: "Tag Sechzehn",       text: "Text für den 16. Dezember..." },
-      17: { bild: "fotos/tag17.jpg", titel: "Tag Siebzehn",       text: "Text für den 17. Dezember..." },
-      18: { bild: "fotos/tag18.jpg", titel: "Tag Achtzehn",       text: "Text für den 18. Dezember..." },
-      19: { bild: "fotos/tag19.jpg", titel: "Tag Neunzehn",       text: "Text für den 19. Dezember..." },
-      20: { bild: "fotos/tag20.jpg", titel: "Tag Zwanzig",        text: "Text für den 20. Dezember..." },
-      21: { bild: "fotos/tag21.jpg", titel: "Tag Einundzwanzig",  text: "Text für den 21. Dezember..." },
-      22: { bild: "fotos/tag22.jpg", titel: "Tag Zweiundzwanzig", text: "Text für den 22. Dezember..." },
-      23: { bild: "fotos/tag23.jpg", titel: "Morgen ist es soweit", text: "Text für den 23. Dezember..." },
-      24: { bild: "fotos/tag24.jpg", titel: "Frohe Weihnachten",  text: "Text für den 24. Dezember..." }
+    // Pro Tag:
+    // foto:     "fotos/tag1.jpg" (oder leer lassen "" wenn kein Foto dabei ist)
+    // domanda:  Die Frage, die oben in Gold angezeigt wird
+    // risposta: Deine Antwort (für Absätze einfach \n\n schreiben)
+    const CASELLE = {
+      1:  { foto: "fotos/tag1.jpg",  domanda: "Qual è stata la prima cosa che hai notato di me?", risposta: "eri più bella dal vivo come su le foto" },
+      2:  { foto: "fotos/tag2.jpg",  domanda: "Cosa ammiri di più di me?", risposta: "Scrivi qui la tua risposta per il 2 dicembre..." },
+      3:  { foto: "",                domanda: "Qual è un piccolo gesto che faccio senza accorgermene e che ti fa sorridere?", risposta: "Scrivi qui la tua risposta per il 3 dicembre..." },
+      4:  { foto: "fotos/tag4.jpg",  domanda: "Qual è stato il momento in cui hai capito che ti piacevo davvero?", risposta: "Scrivi qui la tua risposta per il 4 dicembre..." },
+      5:  { foto: "fotos/tag5.jpg",  domanda: "Qual è il tuo ricordo preferito di noi due finora?", risposta: "Scrivi qui la tua risposta per il 5 dicembre..." },
+      6:  { foto: "fotos/tag6.jpg",  domanda: "Cosa ti fa sentire subito a casa quando siamo insieme?", risposta: "Scrivi qui la tua risposta per il 6 dicembre..." },
+      7:  { foto: "fotos/tag7.jpg",  domanda: "Qual è un lato del mio carattere che all'inizio ti ha sorpreso?", risposta: "Scrivi qui la tua risposta per il 7 dicembre..." },
+      8:  { foto: "fotos/tag8.jpg",  domanda: "Qual è una mia foto (o una nostra) che ti piace riguardare?", risposta: "Scrivi qui la tua risposta per l'8 dicembre..." },
+      9:  { foto: "fotos/tag9.jpg",  domanda: "Qual è una cosa che hai imparato o visto diversamente grazie a me?", risposta: "Scrivi qui la tua risposta per il 9 dicembre..." },
+      10: { foto: "fotos/tag10.jpg", domanda: "Qual è una mia piccola mania che alla fine trovi quasi simpatica?", risposta: "Scrivi qui la tua risposta per il 10 dicembre..." },
+      11: { foto: "fotos/tag11.jpg", domanda: "Qual è un posto in cui vorresti tornare con me?", risposta: "Scrivi qui la tua risposta per l'11 dicembre..." },
+      12: { foto: "fotos/tag12.jpg", domanda: "Qual è un momento in cui ti ho fatto ridere di gusto?", risposta: "Scrivi qui la tua risposta per il 12 dicembre..." },
+      13: { foto: "fotos/tag13.jpg", domanda: "Cosa ti manca di più quando siamo lontani?", risposta: "Scrivi qui la tua risposta per il 13 dicembre..." },
+      14: { foto: "fotos/tag14.jpg", domanda: "Qual è una cosa in cui sono particolarmente brava secondo te?", risposta: "Scrivi qui la tua risposta per il 14 dicembre..." },
+      15: { foto: "fotos/tag15.jpg", domanda: "Qual è una giornata insieme che rivivresti esattamente com'era?", risposta: "Scrivi qui la tua risposta per il 15 dicembre..." },
+      16: { foto: "fotos/tag16.jpg", domanda: "Qual è un dettaglio, una canzone o un luogo che ti fa pensare subito a me?", risposta: "Scrivi qui la tua risposta per il 16 dicembre..." },
+      17: { foto: "fotos/tag17.jpg", domanda: "Cosa rende speciale il nostro modo di stare insieme?", risposta: "Scrivi qui la tua risposta per il 17 dicembre..." },
+      18: { foto: "fotos/tag18.jpg", domanda: "Qual è una cosa che non mi dici abbastanza spesso?", risposta: "Scrivi qui la tua risposta per il 18 dicembre..." },
+      19: { foto: "fotos/tag19.jpg", domanda: "Qual è stato un momento in cui sei stato particolarmente fiero di me?", risposta: "Scrivi qui la tua risposta per il 19 dicembre..." },
+      20: { foto: "fotos/tag20.jpg", domanda: "Qual è una nostra piccola abitudine che non vorresti mai cambiare?", risposta: "Scrivi qui la tua risposta per il 20 dicembre..." },
+      21: { foto: "fotos/tag21.jpg", domanda: "Cosa ti incuriosisce ancora scoprire di me?", risposta: "Scrivi qui la tua risposta per il 21 dicembre..." },
+      22: { foto: "fotos/tag22.jpg", domanda: "Qual è un viaggio o un progetto che sogni di fare insieme?", risposta: "Scrivi qui la tua risposta per il 22 dicembre..." },
+      23: { foto: "fotos/tag23.jpg", domanda: "Cosa è cambiato in meglio nella tua vita da quando ci siamo incontrati?", risposta: "Scrivi qui la tua risposta per il 23 dicembre..." },
+      24: { foto: "fotos/tag24.jpg", domanda: "Cosa ti auguri per noi nel prossimo anno?", risposta: "Scrivi qui la tua risposta per il 24 dicembre..." }
     };
 
     // =========================================================================
     // === AB HIER NICHTS MEHR ÄNDERN ==========================================
     // =========================================================================
 
-    document.getElementById("cal-title").textContent = KALENDER_TITEL;
-    document.getElementById("cal-subtitle").textContent = KALENDER_UNTERTITEL;
+    document.getElementById("cal-title").textContent = TITOLO;
+    document.getElementById("cal-subtitle").textContent = SOTTOTITOLO;
 
     const params = new URLSearchParams(window.location.search);
-    const istVorschau = params.get("vorschau") === "1";
-    if (istVorschau) {
+    const inAnteprima = params.get("anteprima") === "1" || params.get("vorschau") === "1";
+    if (inAnteprima) {
       document.getElementById("preview-badge").style.display = "block";
     }
 
-    const STORAGE_KEY = `advent_opened_${JAHR}`;
-    let geoeffneteTage = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const STORAGE_KEY = `avvento_aperti_${ANNO}`;
+    let giorniAperti = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 
-    // Feste, optisch ausgewogene Reihenfolge falls TUERCHEN_MISCHEN = true
-    const REIHENFOLGE = TUERCHEN_MISCHEN
+    const ORDINE = MESCOLA_CASELLE
       ? [14, 3, 21, 7, 18, 1, 9, 23, 5, 16, 11, 2, 20, 8, 13, 24, 4, 17, 10, 6, 22, 15, 12, 19]
       : Array.from({ length: 24 }, (_, i) => i + 1);
 
-    function istFreigeschaltet(tag) {
-      if (istVorschau) return true;
-      const jetzt = new Date();
-      const freigabe = new Date(JAHR, 11, tag, 0, 0, 0); // 11 = Dezember
-      return jetzt >= freigabe;
+    function eSbloccato(giorno) {
+      if (inAnteprima) return true;
+      const adesso = new Date();
+      const sblocco = new Date(ANNO, 11, giorno, 0, 0, 0);
+      return adesso >= sblocco;
     }
 
-    function istHeute(tag) {
-      const jetzt = new Date();
-      return jetzt.getFullYear() === JAHR && jetzt.getMonth() === 11 && jetzt.getDate() === tag;
+    function eOggi(giorno) {
+      const adesso = new Date();
+      return adesso.getFullYear() === ANNO && adesso.getMonth() === 11 && adesso.getDate() === giorno;
     }
 
     let toastTimer;
-    function zeigeToast(nachricht) {
+    function mostraToast(messaggio) {
       const toast = document.getElementById("toast");
-      toast.textContent = nachricht;
+      toast.textContent = messaggio;
       toast.classList.add("visible");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
@@ -544,20 +538,20 @@
 
     const modal = document.getElementById("modal");
     const modalDate = document.getElementById("modal-date");
-    const modalTitle = document.getElementById("modal-title");
+    const modalQuestion = document.getElementById("modal-question");
     const modalText = document.getElementById("modal-text");
     const modalImgWrap = document.getElementById("modal-image-wrap");
     const modalImg = document.getElementById("modal-image");
 
-    function oeffneModal(tag) {
-      const eintrag = TUERCHEN[tag] || { bild: "", titel: `${tag}. Dezember`, text: "" };
-      modalDate.textContent = `${tag}. Dezember ${JAHR}`;
-      modalTitle.textContent = eintrag.titel || `${tag}. Dezember`;
-      modalText.textContent = eintrag.text || "";
+    function apriModal(giorno) {
+      const voce = CASELLE[giorno] || { foto: "", domanda: `${giorno} dicembre`, risposta: "" };
+      modalDate.textContent = `${giorno} dicembre ${ANNO}`;
+      modalQuestion.textContent = voce.domanda || `${giorno} dicembre`;
+      modalText.textContent = voce.risposta || "";
 
-      if (eintrag.bild && eintrag.bild.trim() !== "") {
-        modalImg.src = eintrag.bild;
-        modalImg.alt = eintrag.titel || `Foto vom ${tag}. Dezember`;
+      if (voce.foto && voce.foto.trim() !== "") {
+        modalImg.src = voce.foto;
+        modalImg.alt = voce.domanda || `Foto del ${giorno} dicembre`;
         modalImgWrap.classList.add("has-image");
         modalImg.onerror = () => modalImgWrap.classList.remove("has-image");
       } else {
@@ -569,58 +563,58 @@
       document.body.style.overflow = "hidden";
     }
 
-    function schliesseModal() {
+    function chiudiModal() {
       modal.classList.remove("open");
       document.body.style.overflow = "";
     }
 
-    document.getElementById("modal-close").addEventListener("click", schliesseModal);
+    document.getElementById("modal-close").addEventListener("click", chiudiModal);
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) schliesseModal();
+      if (e.target === modal) chiudiModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") schliesseModal();
+      if (e.key === "Escape") chiudiModal();
     });
 
     const grid = document.getElementById("calendar-grid");
 
-    REIHENFOLGE.forEach((tag) => {
+    ORDINE.forEach((giorno) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "door";
-      if (tag === 24) btn.classList.add("christmas");
+      if (giorno === 24) btn.classList.add("christmas");
 
-      const frei = istFreigeschaltet(tag);
-      const geoeffnet = geoeffneteTage.includes(tag);
+      const libero = eSbloccato(giorno);
+      const aperto = giorniAperti.includes(giorno);
 
-      btn.classList.add(frei ? "unlocked" : "locked");
-      if (istHeute(tag)) btn.classList.add("today");
-      if (frei && geoeffnet) btn.classList.add("opened");
+      btn.classList.add(libero ? "unlocked" : "locked");
+      if (eOggi(giorno)) btn.classList.add("today");
+      if (libero && aperto) btn.classList.add("opened");
 
-      const statusText = !frei ? "Verschlossen" : (geoeffnet ? "Geöffnet" : "Öffnen");
+      const stato = !libero ? "Chiuso" : (aperto ? "Aperto" : "Apri");
 
       btn.innerHTML = `
-        <span class="door-number">${tag}</span>
-        <span class="door-label">${statusText}</span>
+        <span class="door-number">${giorno}</span>
+        <span class="door-label">${stato}</span>
       `;
 
       btn.addEventListener("click", () => {
-        if (!frei) {
+        if (!libero) {
           btn.classList.remove("shake");
           void btn.offsetWidth;
           btn.classList.add("shake");
-          zeigeToast(`Noch ein wenig Geduld – Türchen ${tag} öffnet sich am ${tag}. Dezember.`);
+          mostraToast(`Un po' di pazienza – la casella ${giorno} si apre il ${giorno} dicembre.`);
           return;
         }
 
-        if (!geoeffneteTage.includes(tag)) {
-          geoeffneteTage.push(tag);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(geoeffneteTage));
+        if (!giorniAperti.includes(giorno)) {
+          giorniAperti.push(giorno);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(giorniAperti));
           btn.classList.add("opened");
-          btn.querySelector(".door-label").textContent = "Geöffnet";
+          btn.querySelector(".door-label").textContent = "Aperto";
         }
 
-        oeffneModal(tag);
+        apriModal(giorno);
       });
 
       grid.appendChild(btn);
